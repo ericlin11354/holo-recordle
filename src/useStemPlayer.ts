@@ -1,5 +1,10 @@
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
+// On iPhone and iPad, Web Audio is muted by the ringer switch unless the page
+// says its sound is media playback (Safari 16.4+; ignored elsewhere).
+const audioSession = (navigator as Navigator & { audioSession?: { type: string } }).audioSession
+if (audioSession) audioSession.type = 'playback'
+
 /** One stem of a song, and how many seconds into the song it becomes audible. */
 export interface Stem {
   url: string

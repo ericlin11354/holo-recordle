@@ -199,10 +199,12 @@ function Game({ song, songNumber, songCount, onNext }: GameProps) {
 
   return (
     <main className="panel">
-      <p className="song-counter" aria-label={`Song ${songNumber} of ${songCount}`}>
-        Song {songNumber} / {songCount}
-      </p>
-      <Logo />
+      <header className="top-bar">
+        <p className="song-counter" aria-label={`Song ${songNumber} of ${songCount}`}>
+          Song {songNumber} / {songCount}
+        </p>
+        <Logo />
+      </header>
 
       <section className="layers" aria-label="Song layers">
         {LAYERS.map((layer) => (

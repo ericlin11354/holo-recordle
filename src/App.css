@@ -6,7 +6,6 @@
   max-width: 100%;
   min-height: 100svh;
   margin: 0 auto;
-  position: relative;
   background: #ebe8f4;
   box-shadow: 0 0 24px rgb(0 0 0 / 0.35);
   display: flex;
@@ -14,12 +13,23 @@
   align-items: center;
 }
 
-/* "Song 3 / 32" in the panel's top-left corner. */
+/* The song counter in the top-left corner, the logo centred: a three-column
+   grid keeps them apart on narrow screens (the counter wraps if it must). */
+.top-bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  width: 100%;
+
+  .logo {
+    grid-column: 2;
+  }
+}
+
 .song-counter {
-  position: absolute;
-  top: 10px;
-  left: 14px;
+  grid-column: 1;
   margin: 0;
+  padding: 10px 0 0 14px;
   font-size: 18px;
   font-weight: 600;
   font-variant-numeric: tabular-nums;
@@ -84,8 +94,10 @@
   text-align: left;
   cursor: pointer;
 
-  &:hover {
-    background: #dcd7ec;
+  @media (hover: hover) {
+    &:hover {
+      background: #dcd7ec;
+    }
   }
 
   /* This layer's stem is currently audible. */
@@ -154,8 +166,10 @@
   font-size: 22px;
   cursor: pointer;
 
-  &:hover {
-    background: #e4e0f0;
+  @media (hover: hover) {
+    &:hover {
+      background: #e4e0f0;
+    }
   }
 }
 
@@ -220,8 +234,10 @@
   color: inherit;
   cursor: pointer;
 
-  &:hover {
-    background: #e4e0f0;
+  @media (hover: hover) {
+    &:hover {
+      background: #e4e0f0;
+    }
   }
 
   /* Disabled until the stems have loaded. */
@@ -326,4 +342,93 @@
   width: auto;
   margin-top: 12px;
   padding: 4px 24px;
+}
+
+/* Phones: the guess field gets its own row above Guess and Skip, and the
+   larger pieces shrink to fit a 320px-wide screen. */
+@media (max-width: 520px) {
+  .song-counter {
+    padding: 8px 0 0 10px;
+    font-size: 14px;
+  }
+
+  .logo {
+    padding: 5px 12px 4px;
+  }
+  .logo-top {
+    font-size: 15px;
+  }
+  .logo-bottom {
+    font-size: 24px;
+  }
+
+  .layers {
+    gap: 6px;
+  }
+  .layer {
+    gap: 10px;
+    font-size: 20px;
+  }
+  .layer-icon {
+    width: 68px;
+    font-size: 44px;
+    line-height: 60px;
+  }
+
+  .progress {
+    width: 100%;
+    padding-inline: 16px;
+
+    progress {
+      flex: 1;
+      width: auto;
+      min-width: 0;
+    }
+  }
+
+  .volume input {
+    width: 130px;
+  }
+
+  .guess-result {
+    padding-inline: 16px;
+    text-align: center;
+    font-size: 16px;
+  }
+
+  .actions {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    padding: 0 16px 12px;
+  }
+  .guess {
+    flex: 1 1 100%;
+    width: auto;
+    min-width: 0;
+    padding-block: 8px;
+  }
+  .action {
+    flex: 1;
+    padding-block: 8px;
+  }
+  .play-again {
+    flex: none;
+  }
+
+  .final-score {
+    padding-inline: 16px;
+
+    .final-number {
+      font-size: 52px;
+    }
+  }
+  .speed-breakdown {
+    font-size: 18px;
+
+    th,
+    td {
+      padding-inline: 6px;
+    }
+  }
 }
