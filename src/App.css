@@ -1,0 +1,329 @@
+/* Soft lavender column down the middle of the page, full height: a light mix
+   of the background's red and blue. Buttons and the guess field stay white
+   with dark borders so they stand out against it. */
+.panel {
+  width: 500px;
+  max-width: 100%;
+  min-height: 100svh;
+  margin: 0 auto;
+  position: relative;
+  background: #ebe8f4;
+  box-shadow: 0 0 24px rgb(0 0 0 / 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* "Song 3 / 32" in the panel's top-left corner. */
+.song-counter {
+  position: absolute;
+  top: 10px;
+  left: 14px;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.logo {
+  margin: 0;
+  padding: 6px 18px 5px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: #101a5e;
+  color: #fff;
+  font-family: 'Arial Rounded MT Bold', Nunito, var(--sans);
+  line-height: 1;
+}
+
+.logo-top {
+  display: inline-flex;
+  align-items: center;
+  font-size: 19px;
+  font-weight: 600;
+
+  /* Play-button triangle after "hololive". */
+  &::after {
+    content: '';
+    margin-left: 3px;
+    border-left: 9px solid currentColor;
+    border-block: 6px solid transparent;
+  }
+}
+
+.logo-bottom {
+  margin-top: 3px;
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* The four layer buttons share one left edge and sit centred between the
+   logo and the player controls. */
+.layers {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-block: 12px;
+}
+
+.layer {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px 0 0;
+  border: none;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 24px;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover {
+    background: #dcd7ec;
+  }
+
+  /* This layer's stem is currently audible. */
+  &.is-playing {
+    background: #fff;
+    box-shadow: inset 0 0 0 2px #00008b;
+    color: #00008b;
+  }
+}
+
+.layer-icon {
+  width: 92px;
+  font-size: 58px;
+  line-height: 76px;
+  text-align: center;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  padding-bottom: 8px;
+}
+
+/* "Correct!" / "Not quite" after a guess; keeps its height when empty. */
+.guess-result {
+  min-height: 1.4em;
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 600;
+
+  &.correct {
+    color: #146c2e;
+  }
+  &.wrong {
+    color: #b00020;
+  }
+
+  .countdown {
+    color: #111;
+    font-weight: 400;
+  }
+}
+
+.guess {
+  width: 200px;
+  padding: 2px 10px;
+  border: 1px solid #555;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 20px;
+
+  &:focus-visible {
+    outline: 2px solid #00008b;
+    outline-offset: 2px;
+  }
+}
+
+.action {
+  width: 110px;
+  padding: 2px 0;
+  border: 1px solid #555;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+
+  &:hover {
+    background: #e4e0f0;
+  }
+}
+
+/* How far the audio has played, with an elapsed / total counter. */
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 10px;
+
+  progress {
+    width: 240px;
+    height: 8px;
+    border: none;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #c4bfd9;
+    accent-color: #00008b;
+    appearance: none;
+
+    &::-webkit-progress-bar {
+      background: #c4bfd9;
+    }
+    &::-webkit-progress-value {
+      background: #00008b;
+    }
+    &::-moz-progress-bar {
+      background: #00008b;
+    }
+  }
+}
+
+.timestamp {
+  min-width: 6ch;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Play/pause and volume, above the Guess and Skip buttons. */
+.player {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-bottom: 12px;
+
+  svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+}
+
+.play {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #555;
+  border-radius: 50%;
+  background: #fff;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background: #e4e0f0;
+  }
+
+  /* Disabled until the stems have loaded. */
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+
+.volume {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  input {
+    width: 160px;
+    accent-color: #00008b;
+  }
+}
+
+.layer:focus-visible,
+.play:focus-visible,
+.action:focus-visible {
+  outline: 2px solid #00008b;
+  outline-offset: 2px;
+}
+
+/* Guessing is paused while the next song counts down. */
+.action:disabled,
+.guess:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* Shown after the last song of a round. */
+.final-score {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  text-align: center;
+
+  h2 {
+    margin: 0;
+    font-size: 30px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 20px;
+  }
+
+  .final-number {
+    color: #00008b;
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+}
+
+/* Fast / Normal / Slow / Larper counts under the final score. */
+.speed-breakdown {
+  margin-top: 8px;
+  border-collapse: collapse;
+  font-size: 20px;
+
+  caption {
+    padding-bottom: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #444;
+  }
+
+  th,
+  td {
+    padding: 4px 10px;
+    border-top: 1px solid #c4bfd9;
+    text-align: left;
+  }
+
+  th {
+    font-weight: 700;
+  }
+
+  .speed-when {
+    color: #444;
+    font-size: 16px;
+  }
+
+  .speed-count {
+    color: #00008b;
+    font-weight: 800;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.play-again {
+  width: auto;
+  margin-top: 12px;
+  padding: 4px 24px;
+}
